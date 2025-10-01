@@ -1,0 +1,104 @@
+/* ======================================== */
+/* Variables & Basic Reset                  */
+/* ======================================== */
+:root {
+    --bg-color: #1a1a1a;
+    --surface-color: #2b2b2b;
+    --text-color: #e0e0e0;
+    --primary-color: #007bff;
+    --secondary-color: #555;
+    --border-color: #444;
+    --button-hover-bg: #0056b3;
+    --secondary-hover-bg: #777;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ======================================== */
+/* Body & Layout Styling                    */
+/* ======================================== */
+body {
+    font-family: sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    /* Center the main container vertically and horizontally */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ======================================== */
+/* Dashboard Container Styling              */
+/* ======================================== */
+.dashboard-container {
+    background-color: var(--surface-color);
+    max-width: 600px;
+    width: 100%;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    text-align: center;
+    border: 1px solid var(--border-color);
+}
+
+/* ======================================== */
+/* Header Styling                           */
+/* ======================================== */
+.dashboard-header {
+    margin-bottom: 35px;
+}
+
+.dashboard-header h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.dashboard-header p {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    opacity: 0.8;
+}
+
+/* ======================================== */
+/* Action Buttons Styling                   */
+/* ======================================== */
+.dashboard-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Space between buttons */
+}
+
+.action-button {
+    display: block;
+    padding: 15px 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    cursor: pointer;
+}
+
+.action-button:hover {
+    transform: translateY(-2px); /* Slight lift on hover */
+}
+
+.action-button.primary {
+    background-color: var(--primary-color);
+}
+.action-button.primary:hover {
+    background-color: var(--button-hover-bg);
+}
+
+.action-button.secondary {
+    background-color: var(--secondary-color);
+}
+.action-button.secondary:hover {
+    background-color: var(--secondary-hover-bg);
+}

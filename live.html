@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Scoring - Howzatt! Cricket Scorekeeper</title>
+    <link rel="stylesheet" href="live.css">
+    
+    <!-- Updated JavaScript files in correct order -->
+    <script src="ui.js" defer></script>
+    <script src="scoring.js" defer></script>
+    <script src="features.js" defer></script>
+</head>
+<body>
+    <div class="live-container">
+        <header class="score-header">
+            <h2 id="scoreDisplay">Loading Score...</h2>
+            <div id="runRates" class="run-rates" style="display: none;">
+                 <span>CRR: <span id="currentRunRate">0.00</span></span>
+                 <span> | </span>
+                 <span>RRR: <span id="requiredRunRate">0.00</span></span>
+            </div>
+        </header>
+        <section class="batting-card">
+            <h3>Batting</h3>
+            <table>
+                <thead>
+                    <tr><th>Batter</th><th>Status</th><th>Runs</th><th>Balls</th><th>4s</th><th>6s</th><th>SR</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td id="strikerName">-</td>
+                        <td><span id="strikerStatus" class="status-indicator"></span></td>
+                        <td id="strikerRuns">-</td><td id="strikerBalls">-</td><td id="strikerFours">-</td><td id="strikerSixes">-</td><td id="strikerSR">-</td>
+                    </tr>
+                    <tr>
+                        <td id="nonStrikerName">-</td>
+                        <td><span id="nonStrikerStatus" class="status-indicator"></span></td>
+                        <td id="nonStrikerRuns">-</td><td id="nonStrikerBalls">-</td><td id="nonStrikerFours">-</td><td id="nonStrikerSixes">-</td><td id="nonStrikerSR">-</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <section class="bowling-card">
+            <h3>Bowling</h3>
+            <table>
+                <thead>
+                    <tr><th>Bowler</th><th>Overs</th><th>Maidens</th><th>Runs</th><th>Wkts</th><th>Econ</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td id="currentBowlerName">-</td>
+                        <td id="bowlerOvers">-</td><td id="bowlerMaidens">-</td><td id="bowlerRuns">-</td><td id="bowlerWickets">-</td><td id="bowlerEconomy">-</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="current-over">
+                <strong>This Over:</strong>
+                <span id="overProgress"></span>
+            </div>
+        </section>
+        <section class="scoring-controls">
+            <h3>Score Events</h3>
+            <div class="button-group runs">
+                <h4>Runs:</h4>
+                <button class="scoring-button" data-event-type="run" data-value="0">0</button>
+                <button class="scoring-button" data-event-type="run" data-value="1">1</button>
+                <button class="scoring-button" data-event-type="run" data-value="2">2</button>
+                <button class="scoring-button" data-event-type="run" data-value="3">3</button>
+                <button class="scoring-button" data-event-type="run" data-value="4">4</button>
+                <button class="scoring-button" data-event-type="run" data-value="6">6</button>
+            </div>
+            <div class="button-group extras">
+                <h4>Extras:</h4>
+                <button class="scoring-button" data-event-type="extra" data-value="Wd">Wide</button>
+                <button class="scoring-button" data-event-type="extra" data-value="Nb">No Ball</button>
+                <button class="scoring-button" data-event-type="extra" data-value="B">Bye</button>
+                <button class="scoring-button" data-event-type="extra" data-value="Lb">Leg Bye</button>
+            </div>
+             <div class="button-group wickets">
+                <h4>Wickets:</h4>
+                <button class="scoring-button" data-event-type="wicket" data-value="W">Wicket</button>
+                <button class="scoring-button" data-event-type="run_out" data-value="RO">Run Out</button>
+            </div>
+        </section>
+        <section class="commentary-feed">
+            <h3>Live Commentary</h3>
+            <div id="commentaryDisplay" class="commentary-box"></div>
+        </section>
+        <footer class="navigation">
+            <button id="undoButton" class="utility-button">Undo Last Ball</button>
+            <button id="gotoScorecardButton" class="utility-button">View Full Scorecard</button>
+        </footer>
+    </div>
+    <div id="customModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h3 id="modalTitle">Modal Title</h3>
+            <div id="modalBody"></div>
+            <div class="modal-actions">
+                <button id="modalCancelButton">Cancel</button>
+                <button id="modalConfirmButton">Confirm</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

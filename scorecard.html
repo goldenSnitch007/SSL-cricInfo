@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Scorecard - Howzatt! Cricket Scorekeeper</title>
+    <link rel="stylesheet" href="scorecard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Updated JavaScript files in correct order -->
+    <script src="ui.js" defer></script>
+    <script src="scoring.js" defer></script>
+    <script src="features.js" defer></script>
+</head>
+<body>
+    <main id="scorecardContainer" class="scorecard-container">
+        <h1>Full Scorecard</h1>
+        <div class="navigation-header">
+            <button id="gotoLiveButton"> ← Back to Live Scoring</button>
+            <a href="index.html" id="gotoDashboardLink" class="back-button" style="display: none;">← Back to Dashboard</a>
+        </div>
+        <section id="visualizationsSection" class="innings-section">
+            <h2>Match Visualizations</h2>
+            <div class="chart-wrapper">
+                <h3>Runs per Over (Manhattan Chart)</h3>
+                <canvas id="manhattanChart"></canvas>
+            </div>
+            <div class="chart-wrapper">
+                <h3>Score Comparison (Worm Chart)</h3>
+                <canvas id="wormChart"></canvas>
+            </div>
+        </section>
+        <section id="innings1Section" class="innings-section">
+            <h2 id="innings1Title">Innings 1</h2>
+            <div class="scorecard-table-wrapper">
+                <h3>Batting</h3>
+                <table id="innings1BattingTable">
+                    <thead>
+                        <tr><th>Batter</th><th>Dismissal</th><th>Runs</th><th>Balls</th><th>4s</th><th>6s</th><th>SR</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                    <tfoot>
+                        <tr><td colspan="2">Extras</td><td id="innings1Extras" colspan="5">-</td></tr>
+                        <tr><td colspan="2">Total</td><td id="innings1TotalScore" colspan="5">-</td></tr>
+                    </tfoot>
+                </table>
+            </div>
+            <div class="scorecard-table-wrapper">
+                <h3>Bowling</h3>
+                <table id="innings1BowlingTable">
+                    <thead>
+                        <tr><th>Bowler</th><th>Overs</th><th>Maidens</th><th>Runs</th><th>Wkts</th><th>Econ</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+             <div class="fow-section">
+                 <h4>Fall of Wickets:</h4>
+                 <p id="innings1Fow">-</p>
+             </div>
+        </section>
+        <section id="innings2Section" class="innings-section" style="display: none;">
+            <h2 id="innings2Title">Innings 2</h2>
+             <div class="scorecard-table-wrapper">
+                <h3>Batting</h3>
+                <table id="innings2BattingTable">
+                    <thead>
+                         <tr><th>Batter</th><th>Dismissal</th><th>Runs</th><th>Balls</th><th>4s</th><th>6s</th><th>SR</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                    <tfoot>
+                        <tr><td colspan="2">Extras</td><td id="innings2Extras" colspan="5">-</td></tr>
+                        <tr><td colspan="2">Total</td><td id="innings2TotalScore" colspan="5">-</td></tr>
+                    </tfoot>
+                </table>
+            </div>
+             <div class="scorecard-table-wrapper">
+                <h3>Bowling</h3>
+                <table id="innings2BowlingTable">
+                    <thead>
+                        <tr><th>Bowler</th><th>Overs</th><th>Maidens</th><th>Runs</th><th>Wkts</th><th>Econ</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+             <div class="fow-section">
+                 <h4>Fall of Wickets:</h4>
+                 <p id="innings2Fow">-</p>
+             </div>
+        </section>
+    </main>
+</body>
+</html>

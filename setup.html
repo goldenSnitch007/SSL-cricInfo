@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match Setup - Howzatt! Cricket Scorekeeper</title>
+    <link rel="stylesheet" href="setup.css">
+    
+    <!-- Updated JavaScript files in correct order -->
+    <script src="ui.js" defer></script>
+    <script src="scoring.js" defer></script>
+    <script src="features.js" defer></script>
+</head>
+<body>
+    <main class="setup-container">
+        <div class="navigation-header">
+            <a href="index.html" class="back-button">← Back to Dashboard</a>
+        </div>
+        <h1>Match Setup</h1>
+        <form id="setupForm" action="javascript:void(0);">
+            <div class="form-group">
+                <label for="team1Name">Team 1 Name:</label>
+                <input type="text" id="team1Name" name="team1Name" required placeholder="Enter Team 1 Name">
+            </div>
+            <div class="form-group">
+                <label for="team2Name">Team 2 Name:</label>
+                <input type="text" id="team2Name" name="team2Name" required placeholder="Enter Team 2 Name">
+            </div>
+            <div class="form-group">
+                <label for="matchFormat">Select Match Format:</label>
+                <select id="matchFormat" name="matchFormat" required>
+                    <option value="" disabled selected>--Select Format--</option>
+                    <option value="2">Quick Match (2 Overs)</option>
+                    <option value="5">T5 (5 Overs)</option>
+                    <option value="10">T10 (10 Overs)</option>
+                    <option value="20">T20 (20 Overs)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="tossWinner">Toss Winner:</label>
+                <select id="tossWinner" name="tossWinner" required>
+                    <option value="" disabled selected>--Enter Team Names First--</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="tossDecision">Toss Decision:</label>
+                <select id="tossDecision" name="tossDecision" required>
+                    <option value="" disabled selected>--Select Decision--</option>
+                    <option value="Bat">Bat</option>
+                    <option value="Bowl">Bowl</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <button type="button" id="startMatchButton">Start Match</button>
+            </div>
+        </form>
+    </main>
+</body>
+</html>
